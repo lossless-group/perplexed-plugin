@@ -6,7 +6,6 @@ import { EXA_SEARCH_ENDPOINT } from '../services/exaService';
 import { reSeedMissingFiles } from '../services/templateSeederService';
 
 export interface PerplexedPluginSettings {
-    mySetting: string;
     localLLMPath: string;
     requestBodyTemplate: string;
     perplexityRequestTemplate: string;
@@ -84,7 +83,6 @@ export interface PerplexedPluginSettings {
 }
 
 export const DEFAULT_SETTINGS: PerplexedPluginSettings = {
-    mySetting: 'default',
     // Use host.docker.internal to connect to the host machine from Docker containers
     localLLMPath: 'http://host.docker.internal:3030/api/search',
     perplexicaEndpoint: 'http://localhost:3030/api/search',

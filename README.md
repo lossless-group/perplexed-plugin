@@ -3,7 +3,7 @@
 
 **Perplexed** is an Obsidian plugin that enables AI-powered content generation with source citations using [Perplexity](https://www.perplexity.ai/), [Anthropic Claude](https://www.anthropic.com/), [Google Gemini](https://ai.google.dev/) (with Google Search grounding), and [Perplexica / Vane](https://github.com/ItzCrazyKns/Vane) (self-hosted). It also integrates [Exa](https://exa.ai/) as a **retrieval** layer — Exa finds and verifies the source material, and the writing model writes from it. This plugin brings research-grade AI capabilities directly into your Obsidian workspace, allowing you to generate well-cited content for your notes.
 
-> **New in 0.5.0:** company profiles can carry verified funding rounds from Fireround, written into the note exactly as they arrived and citeable round by round, alongside what Exa finds. See [Funding rounds](#funding-rounds--fireround). Full notes: [`changelog/releases/0.5.0.md`](changelog/releases/0.5.0.md).
+> **New in 0.7.0:** book notes get their real cover, and you choose the model before running a template on a whole folder. Full notes: [`changelog/releases/0.7.0.md`](changelog/releases/0.7.0.md).
 
 ## 💼 For Venture Capital, Private Equity, and Equities-Trading Workflows
 
@@ -413,7 +413,7 @@ System Prompt: "You are a technical expert who explains complex concepts clearly
 | Command | Description | Usage |
 |---------|-------------|-------|
 | `Apply directory template to current file` | Fill, append to, or **remake** the active note. Offers model, retrieval, and output-mode choices | Palette command with run dialog |
-| `Apply directory template to all files in folder` | Batch-run a template across a folder | Palette command with folder picker |
+| `Apply directory template to all files in folder` | Batch-run a template across a folder, on the model you choose | Palette command with folder picker |
 | `Stop directory template batch` | Halt a running batch after the current file | Palette command |
 | `Check Exa service status` | Probe the Exa API with a real one-result query | Palette command |
 | `Fetch screenshots from website` | Search the site in the note's `url` for product screenshots and add them under `## Screenshots`, keeping any already there. Falls back to the note's `og_image` | Palette command |
@@ -631,6 +631,17 @@ For interpolation tokens, the full cft block grammar, the cleanup pipeline mecha
 ---
 
 # Releases
+
+**0.7.0** — 2026-12-02 · real book covers, and your choice of model
+
+- A book note's cover comes from its `cover_image`. With none, it gets no cover instead of a guess.
+- Choose the model before a folder run.
+- Images sit on their own line.
+- Full notes: [`changelog/releases/0.7.0.md`](changelog/releases/0.7.0.md).
+
+**0.6.1** — 2026-12-02 · building the source now gives the same `main.js` we release. [Notes](changelog/releases/0.6.1.md).
+
+**0.6.0** — 2026-11-06 · images are back, website screenshots, and Fireround lookups by exact domain. [Notes](changelog/releases/0.6.0.md).
 
 **0.5.1** — 2026-11-01 · requires Obsidian 1.13
 

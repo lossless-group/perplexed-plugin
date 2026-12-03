@@ -9,9 +9,9 @@ export default tseslint.config(
 		// shipped; the plugin lint rules don't apply to them.
 		ignores: ["node_modules/", "main.js", "**/*.mjs", "test-*.sh", "tests/**", "scripts/**", ".test-build/**"],
 	},
-	js.configs.recommended,
-	...tseslint.configs.recommended,
-	...tseslint.configs.strict,
+	// Code rules are for code. Core rules crash on the JSON files obsidianmd lints.
+	...[js.configs.recommended, ...tseslint.configs.recommended, ...tseslint.configs.strict]
+		.map((config) => ({ ...config, files: ["**/*.ts"] })),
 	// Obsidian community-plugin rules — mirrors what ObsidianReviewBot
 	// enforces server-side at submission time. Keep this enabled so
 	// violations surface in `pnpm build`, not in the marketplace PR review.
